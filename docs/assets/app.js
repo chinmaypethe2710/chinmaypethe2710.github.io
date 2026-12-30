@@ -11,6 +11,9 @@ for(const d of document.querySelectorAll('.demo')){
   show(0);
   if(!calm){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!seen){seen=true;start();io.disconnect()}},{threshold:.5});io.observe(d.querySelector('.crt'))}
 }
+// open an ad full size
+const zoom=document.querySelector('.zoom');
+if(zoom?.showModal){const big=zoom.querySelector('img');for(const a of document.querySelectorAll('.pic'))a.onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();big.src=a.href;big.alt=a.querySelector('img').alt;zoom.showModal()};zoom.onclick=e=>{if(e.target===zoom)zoom.close()}}
 // mark the current section in the side column
 const links=[...document.querySelectorAll('.side nav a[data-s]')],secs=links.map(a=>document.getElementById(a.dataset.s));
 if(secs[0]){const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};addEventListener('scroll',mark,{passive:true});mark()}

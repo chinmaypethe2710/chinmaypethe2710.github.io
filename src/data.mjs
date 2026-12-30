@@ -24,7 +24,18 @@ export const tapes = [
     mine: ['Designed and built the system with Claude Code and Python', 'Built the MahaRERA registration details into the layouts', 'Wrote the operating guide and handed it over to colleagues'],
     result: 'A first set of ads is ready within minutes of the request, and colleagues can run it without me.',
     tools: ['Claude Code', 'Python', 'HTML layouts', 'Google Flow'],
-    under: 'How angles are chosen, how copy is judged, and the layout rules.' },
+    under: 'How angles are chosen, how copy is judged, and the layout rules.',
+    // pictures: docs/assets/ads/<name>.webp (full) and <name>-s.webp (small)
+    gallery: {
+      // name, description, shape (width/height), then where it hangs on the wall in % (left, top, width)
+      wall: [
+        ['trilogy-story', 'Godrej Trilogy ad, story size: 82 floors above Worli', 9 / 16, 7, 9, 22.5],
+        ['raaya-sea', 'Runwal Raaya ad: Your office is five minutes away. So is the sea.', 1, 33.5, 5.5, 30],
+        ['ascend-arena', 'Godrej Ascend ad: On your rooftop, sports arena', 1, 67.5, 10.5, 25.5],
+        ['trilogy-square', 'Godrej Trilogy ad, square size: 82 floors above Worli', 1, 11.5, 69, 18],
+        ['trilogy-portrait', 'Godrej Trilogy ad, portrait size: 82 floors above Worli', 4 / 5, 33.5, 50, 24.5],
+        ['vaikunth-sunset', 'Piramal Vaikunth ad: A sunset to yourself, every evening', 1, 62, 50, 31]],
+      note: 'Made for Houzeo India in December 2026. Prices and availability in these samples are from that time and aren\'t current offers.' } },
 
   { id: 'schools', room: 'A schoolhouse is growing in a flowerpot.', colour: '#b4d3d1', title: 'Houzeo Schools', kind: 'Product', year: '2025 to now',
     line: 'Clear school information for US homebuyers, from raw public data to live pages in five states.',

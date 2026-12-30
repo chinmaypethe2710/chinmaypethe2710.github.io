@@ -23,6 +23,9 @@ ${side(b,home,here)}
 <div class="page"><main id="main">${body}</main>
 <footer><p>Made by Chinmay Pethe with Claude Code. Houzeo projects were built for Houzeo. Demos are drawings, not real records.</p></footer></div>
 ${scripts.map(s=>`<script src="${b}assets/${s}.js"></script>`).join('')}</body></html>`;
+const gallery=g=>`<section class="sec made"><h2>The wall</h2><p class="lead">A few of the ads it made. The Worli sunset hangs in three sizes: the system lays out the text, price and legal details again for each one. Click any ad to see it up close.</p>
+<ul class="wall">${g.wall.map(([f,alt,r,x,y,w])=>`<li style="--x:${x}%;--y:${y}%;--w:${w}%"><a class="pic" href="../assets/ads/${f}.webp"><img src="../assets/ads/${f}-s.webp" alt="${e(alt)}" width="560" height="${Math.round(560/r)}" loading="lazy"></a></li>`).join('')}</ul><p class="note">${e(g.note)}</p>
+<dialog class="zoom" aria-label="Ad, full size"><form method="dialog"><button class="btn">Close</button></form><img alt=""></dialog></section>`;
 const T=tapes.length,word=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][T]||T,Word=String(word)[0].toUpperCase()+String(word).slice(1);
 const caps=[`<div class="cap" data-id="start"><h2>${Word} projects live inside this computer.</h2><p class="line">Its screen shows the room it stands in. <span class="mouse">Point at a tape to see its room, then click to go in.</span><span class="touch">Tap a number to go into its room.</span></p><div class="acts"><button class="btn" type="button" data-go="1">Go into project 1</button></div></div>`,
 ...tapes.map((t,i)=>`<div class="cap" data-id="${t.id}" data-c="${t.colour}"><p class="count">Project ${i+1} of ${T}</p><h2>${e(t.title)}</h2><p class="line">${e(t.line)}</p><div class="acts"><a class="btn" href="projects/${t.id}.html">Open this project</a>${i<T-1?`<button class="more" type="button" data-go="${i+2}">Go one room deeper</button>`:`<button class="more" type="button" data-go="0">That's all ${word}. Climb back out</button>`}</div></div>`)];
@@ -44,7 +47,7 @@ writeFileSync('docs/index.html',home);
 tapes.forEach((t,i)=>{const n=tapes[i+1],hid=t.steps.some(s=>s[3]);
 writeFileSync(`docs/projects/${t.id}.html`,page({title:`${t.title}${t.aka?`, aka ${t.aka}`:''} | Chinmay Pethe`,desc:t.line,b:'../',path:`projects/${t.id}.html`,here:'projects',scripts:['scenes','app'],body:`
 <section class="sec detail"><a class="back" href="../index.html#projects">All ${word} projects</a><div class="top"><div><p class="count">Project ${i+1} of ${T}</p><h1>${e(t.title)}</h1>${t.aka?`<p class="aka">aka ${e(t.aka)}</p>`:''}<p class="lead">${e(t.line)}</p></div>${cassette(t)}</div></section>
-<section class="sec"><h2>How it runs</h2><p class="lead">${e(t.why)}</p>${demo(t)}</section>
+<section class="sec"><h2>How it runs</h2><p class="lead">${e(t.why)}</p>${demo(t)}</section>${t.gallery?gallery(t.gallery):''}
 <section class="sec"><div class="two"><div><h2>What I did</h2><ul class="list">${t.mine.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div><h2>Where it got to</h2><p class="big">${e(t.result)}</p><p class="kit">Made with: ${e(t.tools.join(', '))}</p></div></div>
 ${hid?`<div class="tapeline" style="margin-top:56px"><span class="bk">taped over</span><p>${e(t.under)} That part is original work, so it isn't on this page or in its code.</p></div>`:''}</section>
 <section class="sec"><div class="next">${n?`<span>Next, project ${i+2} of ${T}</span><a href="${n.id}.html">${e(n.title)}</a>`:`<span>That was the last of the ${word}</span><a href="../index.html#experience">See my experience</a>`}</div></section>`}))});
