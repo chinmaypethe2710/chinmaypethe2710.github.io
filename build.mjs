@@ -42,8 +42,8 @@ const home=page({title:'Chinmay Pethe, AI product manager',desc:'Chinmay Pethe i
 for(const d of ['projects','experience'])mkdirSync('docs/'+d,{recursive:true});
 writeFileSync('docs/index.html',home);
 tapes.forEach((t,i)=>{const n=tapes[i+1],hid=t.steps.some(s=>s[3]);
-writeFileSync(`docs/projects/${t.id}.html`,page({title:`${t.title} | Chinmay Pethe`,desc:t.line,b:'../',path:`projects/${t.id}.html`,here:'projects',scripts:['scenes','app'],body:`
-<section class="sec detail"><a class="back" href="../index.html#projects">All ${word} projects</a><div class="top"><div><p class="count">Project ${i+1} of ${T}</p><h1>${e(t.title)}</h1><p class="lead">${e(t.line)}</p></div>${cassette(t)}</div></section>
+writeFileSync(`docs/projects/${t.id}.html`,page({title:`${t.title}${t.aka?`, aka ${t.aka}`:''} | Chinmay Pethe`,desc:t.line,b:'../',path:`projects/${t.id}.html`,here:'projects',scripts:['scenes','app'],body:`
+<section class="sec detail"><a class="back" href="../index.html#projects">All ${word} projects</a><div class="top"><div><p class="count">Project ${i+1} of ${T}</p><h1>${e(t.title)}</h1>${t.aka?`<p class="aka">aka ${e(t.aka)}</p>`:''}<p class="lead">${e(t.line)}</p></div>${cassette(t)}</div></section>
 <section class="sec"><h2>How it runs</h2><p class="lead">${e(t.why)}</p>${demo(t)}</section>
 <section class="sec"><div class="two"><div><h2>What I did</h2><ul class="list">${t.mine.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div><h2>Where it got to</h2><p class="big">${e(t.result)}</p><p class="kit">Made with: ${e(t.tools.join(', '))}</p></div></div>
 ${hid?`<div class="tapeline" style="margin-top:56px"><span class="bk">taped over</span><p>${e(t.under)} That part is original work, so it isn't on this page or in its code.</p></div>`:''}</section>

@@ -9,8 +9,9 @@ export const me = {
 
 // who: person | ai | code
 // Only work built on my own computer is a project (and gets a tape). Jobs live in `jobs`.
+// aka = the plain name, shown under the title on the project's own page.
 export const tapes = [
-  { id: 'ads', room: 'Sheets of finished ads keep floating up out of the printer.', colour: '#ead08a', title: 'One line in, ads out', kind: 'Creative automation', year: '2026',
+  { id: 'ads', room: 'Sheets of finished ads keep floating up out of the printer.', colour: '#ead08a', title: 'One line in, ads out', aka: 'Ad creative generator', kind: 'Creative automation', year: '2026',
     line: 'Type one sentence, get a set of property ads with the facts and legal details already in place.',
     why: 'Making property ads by hand means repeating the same work: find the facts, write the copy, lay it out, resize it, add the registration number. One slip in a price or a legal line and the ad can\'t run.',
     steps: [
@@ -40,7 +41,7 @@ export const tapes = [
     tools: ['Product requirements', 'Python', 'Claude Design', 'Public education data'],
     under: 'How records are matched and which source wins when they disagree.' },
 
-  { id: 'score', room: 'Ten steps climb to nowhere.', colour: '#e5a08c', title: 'The 1 to 10 score', kind: 'Data product', year: '2026',
+  { id: 'score', room: 'Ten steps climb to nowhere.', colour: '#e5a08c', title: 'The 1 to 10 score', aka: 'School rating system', kind: 'Data product', year: '2026',
     line: 'A school rating built from state and federal results, with a public explanation of how it works.',
     why: 'Every state tests differently, so raw results can\'t sit side by side. Parents need one number, and they deserve to know where it came from.',
     steps: [
@@ -85,7 +86,7 @@ export const tapes = [
     tools: ['Large language models', 'Python', 'Prompt engineering'],
     under: 'The prompts, the scoring and the order of the checks.' },
 
-  { id: 'news', room: 'The moon has come inside to use the desk.', colour: '#b4d3d1', title: 'The night news desk', kind: 'AI agents', year: '2026',
+  { id: 'news', room: 'The moon has come inside to use the desk.', colour: '#b4d3d1', title: 'The night news desk', aka: 'Housing news agents', kind: 'AI agents', year: '2026',
     line: 'Two agents that read housing news and leave story ideas ready for the morning.',
     why: 'Reporters quote the first solid number they find. A story that breaks overnight can be old by the time a team spots it, finds data and writes.',
     steps: [
@@ -100,7 +101,7 @@ export const tapes = [
     tools: ['Claude Code', 'Python', 'Google Sheets'],
     under: 'How topics are scored and which data questions get asked.' },
 
-  { id: 'watchdog', room: 'A dog with a television for a head is watching you.', colour: '#e5a08c', title: 'The watchdog', kind: 'Monitoring', year: '2026',
+  { id: 'watchdog', room: 'A dog with a television for a head is watching you.', colour: '#e5a08c', title: 'The watchdog', aka: 'Website health monitor', kind: 'Monitoring', year: '2026',
     line: 'One dashboard that checks school pages, blogs, backlinks, redirects and sitemaps for trouble.',
     why: 'On a large site something is always quietly broken: a missing section, a dead link, a page search engines can\'t see. Nobody notices until it costs something.',
     steps: [
@@ -115,7 +116,7 @@ export const tapes = [
     tools: ['Python', 'GitHub Actions', 'Claude Code'],
     under: 'The full list of checks and their limits.' },
 
-  { id: 'reels', room: 'The film has escaped and is circling the computer.', colour: '#e6c3cf', title: 'The reel room', kind: 'AI video', year: '2026',
+  { id: 'reels', room: 'The film has escaped and is circling the computer.', colour: '#e6c3cf', title: 'The reel room', aka: 'AI video production', kind: 'AI video', year: '2026',
     line: 'AI-assisted property ads and founder reels, from storyboard to final cut.',
     why: 'Short videos take long hours. Most of that goes on trims, graphics and fixes, and AI footage brings its own glitches.',
     steps: [
