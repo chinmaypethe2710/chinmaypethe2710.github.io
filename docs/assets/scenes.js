@@ -53,10 +53,6 @@ reels:i=>{const f=(x,k)=>r(x,50,120,190,k?D:'none',P)+(k?tower(x+36,100,50,140):
  :i===1?[30,180,330].map(x=>f(x,1)).join('')+tick(74,266,Y)+tick(224,266,Y)+cross(382,268)
  :i===2?f(180,1)+l(40,150,150,150,Y)+l(330,150,440,150,Y)+tape()
  :i===3?[['Video',P,0,400],['Graphics',Y,60,150],['Legal',K,0,400],['Voice',R,30,280],['Music',D,0,400]].map(([s,k,x,w],j)=>t(20,56+j*52,s,P,22)+r(110+x*.86,36+j*52,w*.86,30,k)).join('')+l(250,20,250,290,'#fff')
- :[0,1,2,3,4,5].map(j=>r(40+(j%3)*140,34+(j/3|0)*120,120,90,D,P)+tick(90+(j%3)*140,80+(j/3|0)*120,Y)).join('')+t(240,298,'every cut, inspected',P,26,'middle')},
-recipes:i=>i===0?r(30,110,420,64,'none',P)+t(48,151,'paste a cooking reel link',P,28)+r(170,200,140,46,Y)+t(240,232,'Cook it',B,28,'middle')
- :i===1?Array.from({length:24},(_,j)=>{const h=20+Math.abs(Math.sin(j*1.3))*90;return r(34+j*17.5,110-h/2,9,h,j%5?P:Y)}).join('')+t(240,220,'"...two cups of flour,',P,28,'middle')+t(240,254,'a pinch of salt..."',P,28,'middle')
- :i===2?t(40,60,'...so today we make',D,28)+t(40,110,'2 cups flour',Y,32)+t(230,110,'then add',D,28)+t(40,160,'1 pinch salt',Y,32)+t(230,160,'and slowly',D,28)+t(40,210,'knead 10 minutes',K,32)+t(40,264,'ingredients',Y,24)+t(200,264,'steps',K,24)
- :r(80,20,320,280,'#fff')+t(104,62,'Weeknight pizza',B,34)+[['Flour','#b58be0'],['Mozzarella',Y],['Basil','#4fae5b'],['Chilli','#ff9a3c']].map(([s,k],j)=>c(116,96+j*38,10,k)+t(140,104+j*38,s,B,26)).join('')+(i===4?stamp(300,262,'COOKED'):r(104,252,150,14,'#b4d3d1')+r(104,274,210,14,'#b4d3d1'))};
+ :[0,1,2,3,4,5].map(j=>r(40+(j%3)*140,34+(j/3|0)*120,120,90,D,P)+tick(90+(j%3)*140,80+(j/3|0)*120,Y)).join('')+t(240,298,'every cut, inspected',P,26,'middle')}};
 window.scene=(id,i)=>S[id](i);
 }

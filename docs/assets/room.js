@@ -96,12 +96,7 @@ reels(g){const pts=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2;pts.push(new 
   const tx=draw(192,160,(c,w,h)=>{c.fillStyle=INK;c.fillRect(0,0,w,h);c.fillStyle='#f7fafa';for(let i=0;i<6;i++){c.fillRect(8+i*32,9,16,14);c.fillRect(8+i*32,h-23,16,14)}c.fillStyle='#e6c3cf';c.fillRect(10,34,w-20,h-68);c.fillStyle='#c5432a';c.beginPath();c.arc(66,78,20,0,7);c.fill();c.fillStyle=INK;c.fillRect(112,62,38,64);c.fillStyle='#ead08a';for(let i=0;i<6;i++)c.fillRect(119+(i%2)*14,69+(i/2|0)*17,9,10)});tx.wrapS=T.RepeatWrapping;
   mesh(ge,new T.MeshStandardMaterial({map:tx,side:2,roughness:.45}),0,0,0,g);
   const r=group(-.98,1.27,0,g);for(const z of[-.05,.05]){const s=new T.Shape();s.absarc(0,0,.25,0,Math.PI*2);for(let i=0;i<5;i++){const a=i/5*6.283,p=new T.Path();p.absarc(Math.cos(a)*.145,Math.sin(a)*.145,.055,0,Math.PI*2,true);s.holes.push(p)}mesh(ext(s,.014,.004),M('#c9d0d0',.3,.5),0,0,z,r)}const w=mesh(cyl(.17,.17,.08),dark,0,0,0,r);w.rotation.x=Math.PI/2;
-  return t=>{tx.offset.x=-t*.35;r.rotation.z=-t*.7}},
-recipes(g){const e=group(-.86,1.005,.36,g),w=M('#ffffff',.25),top=mesh(ball(1),w,0,.02,-.02,e);top.scale.set(.43,.045,.3);const t2=mesh(ball(1),w,.2,.015,-.16,e);t2.scale.set(.24,.035,.18);
-  const lip=mesh(new T.CapsuleGeometry(.045,.56,10,24),w,0,.0,.268,e);lip.rotation.z=Math.PI/2;const dr=[[-.26,.16,.05],[-.13,.42,.062],[.0,.24,.05],[.12,.6,.066],[.25,.2,.048]].map(([x,l,r],i)=>{const k=group(x,0,.285,e),c=mesh(cyl(r*1.05,r*.8,1,24),w,0,-.5,0,k),b=mesh(ball(r,24),w,0,0,0,k);b.scale.set(1.02,1.3,1.02);return{k,c,b,l,i}});
-  const y=mesh(ball(1),M('#eeb850',.18),.02,.05,.06,e);y.scale.set(.155,.095,.15);
-  const p=group(-1.0,2.15,-.1,g);mesh(new T.LatheGeometry([[0,0],[.28,0],[.34,.07],[.35,.07],[.29,-.02],[0,-.02]].map(v=>new T.Vector2(...v)),48),M('#3a2a2e',.35,.4),0,0,0,p);p.children[0].material.side=2;const hn=mesh(new T.CapsuleGeometry(.03,.42,8,16),'#c5432a',-.55,.07,0,p);hn.rotation.z=Math.PI/2-.1;
-  return t=>{dr.forEach(({k,c,b,l,i})=>{const q=l*(1+Math.sin(t*.5+i*1.7)*.18);c.scale.y=q;c.position.y=-q/2;b.position.y=-q});y.position.y=.05+Math.sin(t*.9)*.006;p.position.y=2.15+Math.sin(t*.7)*.06;p.rotation.set(.75+Math.sin(t*.4)*.08,.4,.35)}}
+  return t=>{tx.offset.x=-t*.35;r.rotation.z=-t*.7}}
 };
 const ctx={x:0,y:0};
 const rooms=caps.map((c,i)=>{const id=c.dataset.id,g=group();const an=X[id]?.(g,ctx);return{id,g,an,colour:new T.Color(c.dataset.c||'#c5432a'),az:(i%2?-1:1)*(i?.5:.42)}});

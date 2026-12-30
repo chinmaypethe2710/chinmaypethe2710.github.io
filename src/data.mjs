@@ -130,20 +130,6 @@ export const tapes = [
     tools: ['Google Flow', 'Claude Code', 'After Effects', 'Python'],
     under: 'The motion method and the style rulebook.' },
 
-  { id: 'recipes', room: 'A fried egg is melting over the edge of the desk.', colour: '#b4d3d1', title: 'Reels to recipes', kind: 'After hours', year: '2026',
-    line: 'Paste a cooking reel and get a recipe card you can cook from.',
-    why: 'A cooking reel is easy to save and hard to cook from. The quantities fly past, and the steps are buried in the talking.',
-    steps: [
-      ['person', 'Paste the link', 'One cooking reel, in any spoken language.'],
-      ['code', 'It listens', 'Speech recognition runs on my own computer and turns the talking into English text.'],
-      ['code', 'It finds the recipe', 'Plain rules pull out the dish, the ingredients and the steps.'],
-      ['code', 'It makes a card', 'Ingredients are colour-coded: green for produce, yellow for dairy, orange for spice.'],
-      ['person', 'Edit and cook', 'Fix what it misheard, then file it in a collection.'],
-    ],
-    mine: ['Built it as a personal project', 'Kept it local: no paid service and no account'],
-    result: 'Nothing is taped over on this one.',
-    tools: ['Python', 'Whisper', 'SQLite'],
-    under: '' },
 ];
 
 // Jobs: newest first. No tape, no demo: just what I did there.
