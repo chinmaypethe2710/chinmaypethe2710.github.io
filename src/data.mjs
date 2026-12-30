@@ -151,7 +151,7 @@ export const jobs = [
   { id: 'houzeo', when: '2025 to now', dates: 'March 2025 to now', mark: 'H', org: 'Houzeo', role: 'Product Experience Manager',
     short: 'I run Houzeo Schools as product owner and build AI automation for teams across the company, working directly with the founder and CEO.',
     parts: [
-      ['Houzeo Schools', ['Set the roadmap and requirements, and work with backend, frontend, API, design, SEO and QA teams through launch.', 'Took school pages live in five US states: Florida, California, Texas, New York and Illinois. Florida grew from 517 pages to more than 6,200.', 'Built the 1 to 10 school rating and wrote its public methodology with Legal input.', 'Ran outreach to Miami schools for photos and missing details, with written consent, and wrote the call handbook for the operations team.']],
+      ['Houzeo Schools', ['Set the roadmap and requirements, and work with backend, frontend, API, design, SEO and QA teams through launch.', 'Took school pages live in five US states: Florida, California, Texas, New York and Illinois. Florida grew from 517 pages to more than 6,200.', 'Built the 1 to 10 school rating and wrote its public methodology with Legal input.', 'Worked with a colleague in operations to ask Miami schools for photos and missing details, with written consent, and wrote the call handbook for the team.']],
       ['AI across the company', ['Introduced Claude Design in its launch month, set up the workflow and trained the designers, who moved to it from Figma.', 'Act as the in-house AI consultant for prompts and workflow automation.', 'Connected Claude to Google Sheets, Drive, Docs, Chrome and Figma, so work lands in the tools teams already use.']],
       ['Property pages', ['Worked with QA on the Contact Agent and Schedule a Showing flows, for new, returning and logged-in users.', 'Wrote product requirements, user stories and acceptance criteria for schools on search and property pages.']]],
     built: ['schools', 'score', 'places', 'stories', 'ads', 'news', 'watchdog', 'reels'] },
@@ -173,7 +173,10 @@ export const jobs = [
   { id: 'ajanta', when: '2018 to 2020', dates: 'January 2018 to January 2020', mark: 'A', org: 'Ajanta Pharma', role: 'Junior Research Associate',
     short: 'I tested clinical samples and proved that the test methods worked.',
     parts: [['What I did', ['Analysed clinical samples on LC-MS/MS and HPLC, two ways of measuring what is in a sample.', 'Developed and validated test methods.', 'Worked under Good Laboratory Practice guidelines.']]] },
-  { id: 'studies', when: '2011 to 2017', dates: '2011 to 2017', mark: 'S', org: 'Symbiosis International', role: 'Master\'s in Biotechnology',
-    short: 'I studied biotechnology for six years, first at B. N. Bandodkar College of Science, then at Symbiosis.',
-    parts: [['Degrees', ['Master\'s in Biotechnology, Symbiosis International Deemed University, 2015 to 2017.', 'Bachelor\'s in Biotechnology, B. N. Bandodkar College of Science, 2011 to 2015.']]] },
+  { id: 'symbiosis', when: '2015 to 2017', dates: '2015 to 2017', mark: 'S', org: 'Symbiosis International', role: 'Master\'s in Biotechnology',
+    short: 'I did my Master\'s at Symbiosis International Deemed University.',
+    parts: [['Degree', ['Master\'s in Biotechnology, 2015 to 2017.']]] },
+  { id: 'bandodkar', when: '2011 to 2015', dates: '2011 to 2015', mark: 'B', org: 'B. N. Bandodkar College of Science', role: 'Bachelor\'s in Biotechnology',
+    short: 'I did my Bachelor\'s in Thane.',
+    parts: [['Degree', ['Bachelor\'s in Biotechnology, 2011 to 2015.']]] },
 ];
