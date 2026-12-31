@@ -20,8 +20,7 @@ const page=({title,desc,b='',path='',home=0,here='',body,scripts=['app']})=>`<!D
 <link rel="stylesheet" href="${b}assets/style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 ${side(b,home,here)}
-<div class="page"><main id="main">${body}</main>
-<footer><p>Made by Chinmay Pethe with Claude Code. Houzeo projects were built for Houzeo. Demos are drawings, not real records.</p></footer></div>
+<div class="page"><main id="main">${body}</main></div>
 ${scripts.map(s=>`<script src="${b}assets/${s}.js"></script>`).join('')}</body></html>`;
 const gallery=g=>`<section class="sec made"><h2>The wall</h2><p class="lead">A few of the ads it made. The Worli sunset hangs in three sizes: the system lays out the text, price and legal details again for each one. Click any ad to see it up close.</p>
 <ul class="wall">${g.wall.map(([f,alt,r,x,y,w])=>`<li style="--x:${x}%;--y:${y}%;--w:${w}%"><a class="pic" href="../assets/ads/${f}.webp"><img src="../assets/ads/${f}-s.webp" alt="${e(alt)}" width="560" height="${Math.round(560/r)}" loading="lazy"></a></li>`).join('')}</ul><p class="note">${e(g.note)}</p>
@@ -33,9 +32,9 @@ const shelf=`<div class="shelf" role="group" aria-label="${Word} projects"><butt
 const home=page({title:'Chinmay Pethe, AI product manager',desc:'Chinmay Pethe is an AI product manager in Thane, India, who builds data products and AI automation. See what each project does and how it runs.',home:1,scripts:['app','room'],body:`
 <section id="projects" aria-label="Projects"><div class="stage"><canvas aria-hidden="true"></canvas><div aria-live="polite">${caps.join('')}</div>${shelf}</div>
 <script>try{const c=document.createElement('canvas');if(c.getContext('webgl2'))document.getElementById('projects').classList.add('dive')}catch{}</script></section>
-<section class="sec" id="tapes"><h2>All ${word} tapes</h2><p class="lead">Each one opens to show the problem, the machine running, and which parts were mine.</p>
+<section class="sec" id="tapes"><h2>All ${word} tapes</h2><p class="lead">Each one opens to show the problem, the machine running, and my part in it.</p>
 <ul class="rack">${tapes.map(t=>`<li><a href="projects/${t.id}.html">${cassette(t)}<p>${e(t.line)}</p></a></li>`).join('')}</ul></section>
-<section class="sec" id="experience"><h2>Experience</h2><p class="lead">Lab coat, pizza oven, red pen, film crew, product. Open any stop to see what I did there.</p>
+<section class="sec" id="experience"><h2>Experience</h2><p class="lead">From biotechnology to product, with a food business, academic editing and video along the way. Open any role to read more.</p>
 <ol class="time">${jobs.map(j=>`<li><a href="experience/${j.id}.html"><time>${j.when}</time><span class="mark" aria-hidden="true"><b>${j.mark}</b></span><div class="what"><h3>${e(j.org)}</h3><p class="r">${e(j.role)}</p><p>${e(j.short)}</p></div></a></li>`).join('')}</ol></section>
 <section class="sec" id="method"><h2>How I work</h2><p class="lead">Every project splits the job three ways. You'll see these labels on each step.</p>
 <ul class="rules"><li><span class="who code">Code</span><p>Handles anything that must come out the same way every time: numbers, layouts, checks, legal lines.</p></li><li><span class="who ai">AI</span><p>Handles anything that needs reading or judgment. It works from evidence, and something else checks its answer.</p></li><li><span class="who person">Person</span><p>Sets the direction, takes the unclear cases and says yes before anything goes out.</p></li></ul>
@@ -48,7 +47,7 @@ tapes.forEach((t,i)=>{const n=tapes[i+1],hid=t.steps.some(s=>s[3]);
 writeFileSync(`docs/projects/${t.id}.html`,page({title:`${t.title}${t.aka?`, aka ${t.aka}`:''} | Chinmay Pethe`,desc:t.line,b:'../',path:`projects/${t.id}.html`,here:'projects',scripts:['scenes','app'],body:`
 <section class="sec detail"><a class="back" href="../index.html#projects">All ${word} projects</a><div class="top"><div><p class="count">Project ${i+1} of ${T}</p><h1>${e(t.title)}</h1>${t.aka?`<p class="aka">aka ${e(t.aka)}</p>`:''}<p class="lead">${e(t.line)}</p></div>${cassette(t)}</div></section>
 <section class="sec"><h2>How it runs</h2><p class="lead">${e(t.why)}</p>${demo(t)}</section>${t.gallery?gallery(t.gallery):''}
-<section class="sec"><div class="two"><div><h2>What I did</h2><ul class="list">${t.mine.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div><h2>Where it got to</h2><p class="big">${e(t.result)}</p><p class="kit">Made with: ${e(t.tools.join(', '))}</p></div></div>
+<section class="sec"><div class="two"><div><h2>My part</h2><ul class="list">${t.mine.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div><h2>Where it got to</h2><p class="big">${e(t.result)}</p><p class="kit">Made with: ${e(t.tools.join(', '))}</p></div></div>
 ${hid?`<div class="tapeline" style="margin-top:56px"><span class="bk">taped over</span><p>${e(t.under)} That part is original work, so it isn't on this page or in its code.</p></div>`:''}</section>
 <section class="sec"><div class="next">${n?`<span>Next, project ${i+2} of ${T}</span><a href="${n.id}.html">${e(n.title)}</a>`:`<span>That was the last of the ${word}</span><a href="../index.html#experience">See my experience</a>`}</div></section>`}))});
 jobs.forEach((j,i)=>{const n=jobs[i+1];
